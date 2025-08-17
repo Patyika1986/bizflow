@@ -1,0 +1,186 @@
+<div class="dash">
+
+  <!-- Header -->
+  <div class="dash__header">
+    <div class="brand">
+      <img src="assets/logo.svg" alt="Logo" />
+      <div>
+        <h1>Willkommen zurück 👋</h1>
+        <p class="sub">Hier hast du alle wichtigen Zahlen, Aufgaben & Schnellaktionen im Blick.</p>
+      </div>
+    </div>
+
+    <div class="quick">
+      <button mat-stroked-button color="primary">
+        <mat-icon>person_add</mat-icon>
+        Kunde
+      </button>
+      <button mat-stroked-button color="primary">
+        <mat-icon>description</mat-icon>
+        Angebot
+      </button>
+      <button mat-flat-button color="primary">
+        <mat-icon>request_quote</mat-icon>
+        Rechnung
+      </button>
+    </div>
+  </div>
+
+  <!-- KPI Cards -->
+  <section class="kpis">
+    <mat-card class="kpi">
+      <div class="kpi__icon"><mat-icon>trending_up</mat-icon></div>
+      <div class="kpi__meta">
+        <div class="kpi__label">Umsatz (Monat)</div>
+        <div class="kpi__value">€ 24.380</div>
+        <div class="kpi__delta good"><mat-icon>arrow_upward</mat-icon> +12% vs. Vormonat</div>
+      </div>
+    </mat-card>
+
+    <mat-card class="kpi">
+      <div class="kpi__icon"><mat-icon>summarize</mat-icon></div>
+      <div class="kpi__meta">
+        <div class="kpi__label">Offene Angebote</div>
+        <div class="kpi__value">7</div>
+        <div class="kpi__delta"><mat-icon>schedule</mat-icon> 3 fällig in 7 Tagen</div>
+      </div>
+    </mat-card>
+
+    <mat-card class="kpi">
+      <div class="kpi__icon"><mat-icon>receipt_long</mat-icon></div>
+      <div class="kpi__meta">
+        <div class="kpi__label">Offene Rechnungen</div>
+        <div class="kpi__value">€ 8.920</div>
+        <div class="kpi__delta warn"><mat-icon>warning</mat-icon> 2 überfällig</div>
+      </div>
+    </mat-card>
+
+    <mat-card class="kpi">
+      <div class="kpi__icon"><mat-icon>check_circle</mat-icon></div>
+      <div class="kpi__meta">
+        <div class="kpi__label">Tasks heute</div>
+        <div class="kpi__value">5</div>
+        <div class="kpi__delta"><mat-icon>event</mat-icon> Nächstes: 14:00 Uhr</div>
+      </div>
+    </mat-card>
+  </section>
+
+  <!-- Main Grid -->
+  <section class="grid">
+    <!-- Aufgaben -->
+    <mat-card class="panel">
+      <div class="panel__head">
+        <h3><mat-icon>task_alt</mat-icon> Tägliche Aufgaben</h3>
+        <div class="panel__actions">
+          <button mat-icon-button aria-label="Neue Aufgabe"><mat-icon>add</mat-icon></button>
+        </div>
+      </div>
+      <mat-divider></mat-divider>
+      <mat-list>
+        <mat-list-item>
+          <mat-icon matListItemIcon>check_box_outline_blank</mat-icon>
+          <div matListItemTitle>Angebot #Q-1042 nachfassen</div>
+          <div matListItemLine class="muted">Kunde: ACME GmbH • Fällig heute</div>
+          <div class="chip-row">
+            <mat-chip-set>
+              <mat-chip>Sales</mat-chip>
+              <mat-chip appearance="outlined">Priorität hoch</mat-chip>
+            </mat-chip-set>
+          </div>
+        </mat-list-item>
+
+        <mat-list-item>
+          <mat-icon matListItemIcon>check_box</mat-icon>
+          <div matListItemTitle>Kundenadresse prüfen</div>
+          <div matListItemLine class="muted">Kunde: BlueTech • Erledigt</div>
+        </mat-list-item>
+
+        <mat-list-item>
+          <mat-icon matListItemIcon>check_box_outline_blank</mat-icon>
+          <div matListItemTitle>Rechnung #INV-2025-0083 versenden</div>
+          <div matListItemLine class="muted">Entwurf • Zahlungsziel 14 Tage</div>
+        </mat-list-item>
+      </mat-list>
+    </mat-card>
+
+    <!-- Letzte Rechnungen -->
+    <mat-card class="panel">
+      <div class="panel__head">
+        <h3><mat-icon>request_quote</mat-icon> Letzte Rechnungen</h3>
+        <div class="panel__actions">
+          <button mat-stroked-button color="primary"><mat-icon>visibility</mat-icon> Alle anzeigen</button>
+        </div>
+      </div>
+      <mat-divider></mat-divider>
+      <div class="table">
+        <div class="table__head">
+          <div>Nr.</div><div>Kunde</div><div>Datum</div><div>Betrag</div><div>Status</div>
+        </div>
+        <div class="table__row">
+          <div>INV-2025-0083</div><div>ACME GmbH</div><div>17.08.2025</div><div>€ 2.150</div>
+          <div><span class="badge badge--warn">Entwurf</span></div>
+        </div>
+        <div class="table__row">
+          <div>INV-2025-0082</div><div>BlueTech UG</div><div>16.08.2025</div><div>€ 1.380</div>
+          <div><span class="badge badge--open">Offen</span></div>
+        </div>
+        <div class="table__row">
+          <div>INV-2025-0081</div><div>GreenLine</div><div>15.08.2025</div><div>€ 3.420</div>
+          <div><span class="badge badge--paid">Bezahlt</span></div>
+        </div>
+      </div>
+    </mat-card>
+
+    <!-- Offene Angebote -->
+    <mat-card class="panel">
+      <div class="panel__head">
+        <h3><mat-icon>description</mat-icon> Offene Angebote</h3>
+        <div class="panel__actions">
+          <button mat-stroked-button><mat-icon>add</mat-icon> Neues Angebot</button>
+        </div>
+      </div>
+      <mat-divider></mat-divider>
+      <div class="table">
+        <div class="table__head">
+          <div>Nr.</div><div>Kunde</div><div>Gültig bis</div><div>Summe</div><div>Status</div>
+        </div>
+        <div class="table__row">
+          <div>Q-1042</div><div>ACME GmbH</div><div>24.08.2025</div><div>€ 4.800</div>
+          <div><span class="badge badge--open">Versendet</span></div>
+        </div>
+        <div class="table__row">
+          <div>Q-1041</div><div>DeltaSoft</div><div>22.08.2025</div><div>€ 2.250</div>
+          <div><span class="badge badge--warn">Erinnern</span></div>
+        </div>
+      </div>
+    </mat-card>
+
+    <!-- Kunden (Kurzliste) -->
+    <mat-card class="panel">
+      <div class="panel__head">
+        <h3><mat-icon>group</mat-icon> Kunden (neu)</h3>
+        <div class="panel__actions">
+          <button mat-icon-button aria-label="Alle Kunden"><mat-icon>chevron_right</mat-icon></button>
+        </div>
+      </div>
+      <mat-divider></mat-divider>
+      <mat-list>
+        <mat-list-item>
+          <mat-icon matListItemIcon>business</mat-icon>
+          <div matListItemTitle>ACME GmbH</div>
+          <div matListItemLine class="muted">Berlin • 12 Rechnungen</div>
+        </mat-list-item>
+        <mat-list-item>
+          <mat-icon matListItemIcon>business</mat-icon>
+          <div matListItemTitle>BlueTech UG</div>
+          <div matListItemLine class="muted">Hamburg • 5 Rechnungen</div>
+        </mat-list-item>
+        <mat-list-item>
+          <mat-icon matListItemIcon>person</mat-icon>
+          <div matListItemTitle>GreenLine e.K.</div>
+          <div matListItemLine class="muted">Köln • 2 Rechnungen</div>
+        </mat-list-item>
+      </mat-list>
+    </mat-card>
+  </section>
+</div>

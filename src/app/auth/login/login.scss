@@ -45,12 +45,18 @@
             #login_btn {
                 width: 285px;
                 padding: .5rem;
-                background-color: var(--coral);
+                background: linear-gradient(45deg, #7C3AED, #2563EB);
                 border-radius: 4px;
                 border: none;
                 font-size: 1rem;
                 margin-bottom: .5rem;
                 cursor: pointer;
+                color: white;
+
+                &:hover {
+                    opacity: 0.9;
+                    transform: translateY(-1px);
+                }
             }
         }
     }
