@@ -1,0 +1,32 @@
+<form class="form">
+    <h1>Login</h1>
+    <div class="row">
+        <div class="col">
+            <input type="email" aria-label="email" placeholder="z.B max.muster@outlook.de..." id="email">
+        </div>
+    </div>
+    <div class="row">
+        <div class="col">
+            <input type="password" aria-label="password" placeholder="z.B Terresa_66347..." id="password">
+        </div>
+    </div>
+    <div class="row">
+        <div class="col sign_in">
+            <button id="login_btn" (click)="signIn()" type="button">
+                Anmelden
+            </button>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col">
+            <a href="javascript:void(0)" (click)="toogleRegistration()">Sie haben noch kein Account? <span class="register-text">Registrieren</span></a>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col sign_in">
+            <input type="checkbox" id="store_login" aria-label="store login">
+            <label for="store_login" aria-label="store login">angemeldet bleiben</label>
+        </div>
+    </div>
+</form>

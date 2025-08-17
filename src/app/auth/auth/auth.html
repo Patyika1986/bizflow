@@ -1,0 +1,13 @@
+
+<div class="container">
+    <div class="logo-wrapper">
+        <div class="logo">
+            BM
+        </div>
+    </div>
+  @if (currentView === 'login') {
+    <app-login (registerClick)="showRegistration()"></app-login>
+  } @else {
+    <app-registration (backToLoginClick)="showLogin()"></app-registration>
+  }
+</div>

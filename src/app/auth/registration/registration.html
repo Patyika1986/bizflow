@@ -1,0 +1,67 @@
+<form class="form">
+    <h1>Registrieren</h1>
+    <div class="row">
+        <div class="col">
+            <input type="text" aria-label="vorname" placeholder="Vorname..." id="vorname">
+        </div>
+    </div>
+    <div class="row">
+        <div class="col">
+            <input type="text" aria-label="nachname" placeholder="Nachname..." id="nachname">
+        </div>
+    </div>
+    <div class="row">
+        <div class="col">
+            <input type="email" aria-label="email" placeholder="E-Mail..." id="email">
+        </div>
+    </div>
+        <div class="row">
+        <div class="col">
+            <input type="tel" aria-label="telefonnummer" placeholder="Tel: (+49176564452...)" id="tel">
+        </div>
+    </div>
+    <div class="row">
+        <div class="col">
+            <input type="password" aria-label="password" placeholder="Passwort..." id="password">
+        </div>
+    </div>
+    <div class="row">
+        <div class="col">
+            <h5>Anschrift:</h5>
+        </div>
+    </div>
+        <div class="row">
+        <div class="col">
+            <input type="text" aria-label="strasse / Hausnummer" placeholder="Straße / Hausnummer..." id="strasse">
+        </div>
+    </div>
+            <div class="row">
+        <div class="col">
+            <input type="text" aria-label="postleizahl" placeholder="Postleizahl..." id="plz">
+        </div>
+    </div>
+                <div class="row">
+        <div class="col">
+            <input type="text" aria-label="stadt" placeholder="Stadt..." id="stadt">
+        </div>
+    </div>
+    <div class="row">
+        <div class="col sign_in">
+            <button id="login_btn" (click)="registration()" type="button">
+                Registrieren
+            </button>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col">
+            <span class="register-text" (click)="returnToLogin()">zur login</span>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col sign_in">
+            <input type="checkbox" id="store_login" aria-label="store login">
+            <label for="store_login" aria-label="store login">angemeldet bleiben</label>
+        </div>
+    </div>
+</form>
