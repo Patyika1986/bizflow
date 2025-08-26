@@ -1,0 +1,91 @@
+.wrapper {
+    margin-top: 2rem;
+
+    #kunden {
+        margin: 1rem;
+
+        .section-header {
+            text-align: center;
+            .add-new{
+                font-size: 2rem;
+                background-color: white;
+                padding: .7rem 3rem;
+                margin-bottom: .5rem;
+                border-radius: .150rem;
+
+            }
+        }
+
+        #kunden-main {
+            padding: .5rem;
+            border: 1px solid black;
+            border-radius: .3rem;
+
+            .main-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .main-body {
+                .name_active {
+                    display: flex;
+                    justify-content: space-between;
+
+                    .activiti {
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                        gap: 5px;
+
+                        .isActiv {
+                            width: 10px;
+                            height: 10px;
+                            background-color: green;
+                            border-radius: 50%;
+                        }
+                    }
+                }
+
+                .details {
+                    display: flex;
+                    flex-direction: column;
+
+                    span {}
+
+                }
+
+                .anschrift {
+                    margin-top: .7rem;
+                }
+
+                .verguetung {}
+            }
+
+            .main-footer {
+                .buttons{
+                    .btn-details{
+                        background-color: #85f9f9;
+                    }
+                    .btn-edit{
+                        margin: 0 .4rem;
+                        background-color: orange;
+                    }
+                    .btn-delete{
+                        background-color: red;
+                    }
+                    button{
+                        padding: .3rem 1rem;
+                        border: none;
+                        border-radius: .150rem;
+                        cursor: pointer;
+                        &:hover{
+                            scale: 1.1;
+                        }
+                    }
+                }
+            }
+
+        }
+    }
+}
