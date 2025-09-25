@@ -1,0 +1,175 @@
+// .wrapper{
+//     border: 1px solid black;
+//     display: flex;
+//     justify-content: center;
+//     align-items: center;
+//     form{
+//         min-width: 350px;
+//         max-width: 500px;
+//         background-color: white;
+//         display: flex;
+//         flex-direction: column;
+//         justify-content: center;
+//         align-items: center;
+//         padding: 1rem;
+
+//         .header{
+//             margin-bottom: 3rem;
+//         }
+//         .ruck{
+//             margin-top: 2rem;
+//             padding-left: .7rem;
+//         }
+
+//         .row{
+//             width: 100%;
+
+//             .col{
+//                 width: 50%;
+//                 margin: .3rem;
+//                 select{
+//                     border-radius: 3px;
+//                     padding: .5rem 1.2rem;
+//                     margin-left: .3rem;
+//                 }
+
+
+//                 label,input{
+//                     margin: .3rem;
+//                 }
+
+//                 input{
+//                     border: 1px solid lightgray;
+//                     border-radius: 3px;
+//                     padding: .5rem 1.5rem;
+//                     outline-color: blue;
+//                 }
+//             }
+//         }
+//     }
+// }
+
+
+:root {
+  --bg: #0b0d10;
+  --card: #151922;
+  --border: #232a36;
+  --text: #e6eaf2;
+  --muted: #9aa7b2;
+  --accent: #3b82f6;
+  --accent-press: #2563eb;
+  --err: #ef4444;
+}
+
+* { box-sizing: border-box; }
+
+body, :host {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+}
+
+.container {
+  padding: 1rem;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+
+.title {
+  margin: 0 0 0.75rem 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: .2px;
+}
+
+.section {
+  margin-top: 1rem;
+}
+
+.section-title {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: .5rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+.grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr; // mobile
+}
+
+@media (min-width: 640px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+label {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #0f131a;
+  color: var(--text);
+  outline: none;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+input::placeholder { color: #7f8a96; }
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(59,130,246,.2);
+}
+
+.err {
+  color: var(--err);
+  font-size: 0.78rem;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
+
+.btn {
+  appearance: none;
+  border: 0;
+  background: var(--accent);
+  color: white;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s ease, transform .03s ease;
+}
+
+.btn:active { transform: translateY(1px); }
+.btn:hover { background: var(--accent-press); }

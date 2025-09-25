@@ -1,5 +1,5 @@
 #header {
-    background-color: black;
+    background-color: var(--card);
     padding: .5rem;
 
     #nav {
@@ -12,7 +12,7 @@
                 width: 100px;
                 padding: .7rem .2rem;
                 border-radius: .3rem;
-                background-color: whitesmoke;
+                background-color: var(--boerder);
                 
                 &:hover {
                     cursor: pointer;
@@ -21,7 +21,7 @@
 
 
                 .nav-anker {
-                    color: black;
+                    color: var(--muted);
                     text-decoration: none;
 
                     &:hover {

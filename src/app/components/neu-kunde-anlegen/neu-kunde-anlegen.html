@@ -1,0 +1,174 @@
+<app-header></app-header>
+
+<div class="container">
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="card">
+
+    <h1 class="title">Neu Kunde anlegen</h1>
+
+    <!-- Typ -->
+    <div class="field">
+      <label for="typen">Typ</label>
+      <select id="typen" formControlName="type">
+        <option value="">— Typ wählen —</option>
+
+        <optgroup label="Private Bereiche">
+          <option *ngFor="let t of privateTypes" [value]="t">{{ t | titlecase }}</option>
+        </optgroup>
+
+        <optgroup label="Gewerbliche Bereiche">
+          <option *ngFor="let t of businessTypes" [value]="t">{{ t | titlecase }}</option>
+        </optgroup>
+
+        <optgroup label="Öffentlicher Bereich">
+          <option *ngFor="let t of publicTypes" [value]="t">{{ t | titlecase }}</option>
+        </optgroup>
+
+        <optgroup label="Spezialobjekte">
+          <option *ngFor="let t of specialTypes" [value]="t">{{ t | titlecase }}</option>
+        </optgroup>
+      </select>
+    </div>
+
+    <!-- Stammdaten -->
+    <div class="section">
+      <div class="section-title">Stammdaten</div>
+      <div class="grid">
+        <div class="field">
+          <label for="vorname">Vorname</label>
+          <input id="vorname" type="text" formControlName="vorname" />
+          <small class="err" *ngIf="form.get('vorname')?.touched && form.get('vorname')?.invalid">Pflichtfeld für Privat</small>
+        </div>
+
+        <div class="field">
+          <label for="nachname">Nachname</label>
+          <input id="nachname" type="text" formControlName="nachname" />
+          <small class="err" *ngIf="form.get('nachname')?.touched && form.get('nachname')?.invalid">Pflichtfeld für Privat</small>
+        </div>
+
+        <div class="field">
+          <label for="ansprechpartner">Ansprechpartner</label>
+          <input id="ansprechpartner" type="text" formControlName="ansprechpartner" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Anschrift -->
+    <div class="section">
+      <div class="section-title">Anschrift</div>
+      <div class="grid">
+        <div class="field">
+          <label for="strasse">Straße/Nr</label>
+          <input id="strasse" type="text" formControlName="strasse" />
+        </div>
+        <div class="field">
+          <label for="plz">PLZ</label>
+          <input id="plz" type="text" formControlName="plz" />
+        </div>
+        <div class="field">
+          <label for="stadt">Stadt</label>
+          <input id="stadt" type="text" formControlName="stadt" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Kontakt -->
+    <div class="section">
+      <div class="section-title">Kontakt</div>
+      <div class="grid">
+        <div class="field">
+          <label for="telefon">Telefon</label>
+          <input id="telefon" type="text" formControlName="telefon" />
+        </div>
+        <div class="field">
+          <label for="email">E-Mail</label>
+          <input id="email" type="email" formControlName="email" />
+          <small class="err" *ngIf="form.get('email')?.touched && form.get('email')?.errors?.['email']">Ungültige E-Mail</small>
+          <small class="err" *ngIf="form.get('email')?.touched && form.get('email')?.errors?.['required']">Pflichtfeld</small>
+        </div>
+        <div class="field">
+          <label for="handy">Handy</label>
+          <input id="handy" type="text" formControlName="handy" />
+        </div>
+        <div class="field">
+          <label for="weblink">Web</label>
+          <input id="weblink" type="text" formControlName="weblink" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Start -->
+    <div class="section">
+      <div class="section-title">Start</div>
+      <div class="grid">
+        <div class="field">
+          <label for="startdatum">Startdatum</label>
+          <input id="startdatum" type="date" formControlName="startdatum" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Rechnung -->
+    <div class="section">
+      <div class="section-title">Rechnung</div>
+      <div class="grid">
+        <div class="field">
+          <label for="kundennummer">Kunden-Nr</label>
+          <input id="kundennummer" type="text" formControlName="kundennummer" />
+        </div>
+
+        <!-- Nur für Firma/Öffentlich -->
+        <div class="field" *ngIf="isBusinessOrPublic()">
+          <label for="steuernummer">Steuer-Nr</label>
+          <input id="steuernummer" type="text" formControlName="steuernummer" />
+          <small class="err" *ngIf="form.get('steuernummer')?.touched && form.get('steuernummer')?.invalid">Pflichtfeld</small>
+        </div>
+        <div class="field" *ngIf="isBusinessOrPublic()">
+          <label for="ustid">USt-ID</label>
+          <input id="ustid" type="text" formControlName="ustid" />
+          <small class="err" *ngIf="form.get('ustid')?.touched && form.get('ustid')?.invalid">Pflichtfeld</small>
+        </div>
+
+        <div class="field">
+          <label for="rechnungnr">Rechnung-Nr</label>
+          <input id="rechnungnr" type="text" formControlName="rechnungnr" />
+        </div>
+        <div class="field">
+          <label for="lzrvon">Leistungszeitraum von</label>
+          <input id="lzrvon" type="text" formControlName="lzrvon" placeholder="z. B. 01.09.2025" />
+        </div>
+        <div class="field">
+          <label for="lzrbis">Leistungszeitraum bis</label>
+          <input id="lzrbis" type="text" formControlName="lzrbis" placeholder="z. B. 30.09.2025" />
+        </div>
+        <div class="field">
+          <label for="netto">Netto</label>
+          <input id="netto" type="text" formControlName="netto" />
+        </div>
+        <div class="field">
+          <label for="mwst">MwSt</label>
+          <input id="mwst" type="text" formControlName="mwst" />
+        </div>
+        <div class="field">
+          <label for="gesamt"><strong>Gesamt</strong></label>
+          <input id="gesamt" type="text" formControlName="gesamt" />
+        </div>
+        <div class="field">
+          <label for="rechausgesstelt">Rechnung ausgestellt am</label>
+          <input id="rechausgesstelt" type="text" formControlName="rechausgesstelt" />
+        </div>
+        <div class="field">
+          <label for="datum">Datum</label>
+          <input id="datum" type="date" formControlName="datum" />
+        </div>
+        <div class="field">
+          <label for="text">Text</label>
+          <input id="text" type="text" formControlName="text" />
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn" type="submit">Speichern</button>
+    </div>
+  </form>
+</div>

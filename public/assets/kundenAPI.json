@@ -1,0 +1,38 @@
+{
+  "kunden": [
+    {
+      "typ": "Privat",
+      "vorname": "Anna",
+      "nachname": "Müller",
+      "ansprechPartner":"Herr Wolfgang",
+      "anschrift": {
+          "strasse": "Schanzecker Straße 12",
+          "plz": 90402,
+          "ort": "Hamburg",
+          "kontakt": {
+              "tel": "091177738883",
+              "email": "mail@beispiel.com",
+              "handy": "017642657736",
+              "weblink": "www.web.de"
+            }
+        },
+        "startDatum": "2025-08-01",
+        "rechnung":{
+            "kundenNummer": "KND-",
+            "kdnr":1001,
+            "steuernummer":"240/244/10456",
+            "ustID":"DE958373849",
+            "rechnungsnummer": 20252512,
+            "lzrVon":"01.09.1015",
+            "lzrBis":"30.09.1015",
+            "netto":"270",
+            "mwst":19,
+            "gesamt":"321,30",
+            "rechAusstellungsDatum":"25.08.2025",
+            "ansprache":"Sehr geehrte Frau Schirin Peralta",
+            "datum":"September 2025",
+            "text":""
+      }
+    }
+  ]
+}
